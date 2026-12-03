@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هوای شهر من</title>
+  <!-- Load Vazirmatn Persian font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  >
+  <!-- External stylesheet and deferred JavaScript file -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top page header with application title and temperature unit toggle (Bonus 2) -->
+    <header class="app-header">
+      <h1 class="app-title">هوای شهر من</h1>
+      <button
+        type="button"
+        id="unit-toggle-btn"
+        class="unit-toggle-btn"
+        aria-label="تغییر یکای دما بین سلسیوس و فارنهایت"
+      >
+        یکای دما: سلسیوس (°C)
+      </button>
+    </header>
+
+    <main>
+      <!-- Section 1: City search form and last 5 viewed cities (Bonus 3) -->
+      <section class="search-section" aria-label="جستجوی شهر">
+        <form id="search-form" class="search-form" novalidate>
+          <label for="city-input" class="sr-only">نام شهر</label>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="نام شهر را وارد کنید (مثلاً تبریز یا Tabriz)..."
+            autocomplete="off"
+          >
+          <button type="submit" id="search-button" class="search-button">
+            جستجو
+          </button>
+        </form>
+
+        <!-- Recently viewed cities container (up to 5 buttons) -->
+        <div id="recent-cities-container" class="recent-cities hidden">
+          <span class="recent-cities-label">شهرهای اخیر:</span>
+          <div id="recent-cities-list" class="recent-cities-list"></div>
+        </div>
+      </section>
+
+      <!-- Dedicated status, cache, and error message container (no alert dialogs) -->
+      <div
+        id="status-message"
+        class="status-message hidden"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <!-- Section 2: City disambiguation list when search returns multiple results -->
+      <section
+        id="city-selection-section"
+        class="city-selection hidden"
+        aria-label="انتخاب شهر"
+      >
+        <h2 class="section-title">نتایج جستجو — یک شهر را انتخاب کنید:</h2>
+        <ul id="city-list" class="city-list"></ul>
+      </section>
+
+      <!-- Section 3: Current weather large card (themed via CSS .is-day / .is-night) -->
+      <section
+        id="current-weather-section"
+        class="current-weather-section hidden"
+        aria-label="هوای فعلی"
+      >
+        <article id="current-weather-card" class="current-card is-day">
+          <div class="current-card-header">
+            <div>
+              <h2 id="current-city-name" class="current-location"></h2>
+              <p id="current-country-name" class="current-country"></p>
+            </div>
+            <!-- Stale data label shown on network failure fallback (Bonus 1) -->
+            <span id="stale-badge" class="stale-badge hidden">دادهٔ قدیمی</span>
+          </div>
+
+          <div class="current-main">
+            <div class="current-condition">
+              <span id="current-icon" class="current-icon" aria-hidden="true"></span>
+              <span id="current-desc" class="current-desc"></span>
+            </div>
+            <p id="current-temp" class="current-temp ltr-value" dir="ltr"></p>
+          </div>
+
+          <div class="current-details">
+            <div class="detail-item">
+              <span class="detail-label">دمای احساسی</span>
+              <span id="current-apparent-temp" class="detail-value ltr-value" dir="ltr"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">رطوبت</span>
+              <span id="current-humidity" class="detail-value ltr-value" dir="ltr"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">سرعت باد</span>
+              <span id="current-wind" class="detail-value ltr-value" dir="ltr"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 4: Seven-day daily forecast cards -->
+      <section
+        id="forecast-section"
+        class="forecast-section hidden"
+        aria-label="پیش‌بینی هفت روز آینده"
+      >
+        <h2 class="section-title">پیش‌بینی هفت روز آینده</h2>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

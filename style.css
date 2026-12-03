@@ -1,0 +1,660 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Design tokens: paper background, ink text, hairline lines, one teal accent, tiny radius. */
+:root {
+  --font-main: "Vazirmatn", Tahoma, Arial, sans-serif;
+
+  /* Paper-and-ink base palette. */
+  --bg-page: #f4f1ea;
+  --bg-surface: #fdfcf9;
+  --ink: #1f1d19;
+  --ink-soft: #6f6a60;
+  --line: #d6d0c4;
+  --line-strong: #a9a294;
+
+  /* Single accent color, used only for interaction states. */
+  --accent: #0f5c54;
+  --accent-soft: #e6efec;
+
+  /* Nearly square corners keep the look flat and editorial. */
+  --radius: 3px;
+}
+
+/* Page base: Vazirmatn font, warm paper background, ink text, generous line height. */
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-page);
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Give keyboard users a visible accent focus ring on every control. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Visually hide the search label while keeping it readable by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Utility used by the script to show/hide whole sections. */
+.hidden {
+  display: none !important;
+}
+
+/* Force LTR direction and tabular figures so temps like "-2.3 °C" render correctly in RTL text. */
+.ltr-value {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Centered column, narrowed from 1040px to a more editorial 880px. */
+.app-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+/* Header sits on a strong hairline rule rather than floating in space. */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* App title: modest 1.3rem bold, quiet instead of shouty. */
+.app-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Unit toggle: quiet ghost button — transparent fill, hairline border, no shadow. */
+.unit-toggle-btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  background-color: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Ink-ify the toggle's border and text on hover for a paper-like affordance. */
+.unit-toggle-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Search panel: one flat surface with a hairline border (was a shadowed card). */
+.search-section {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+/* Search row: input and button side by side with a small gap. */
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+/* Search input: white field, hairline border; min-width:0 lets it shrink in flex. */
+.search-input {
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background-color: #ffffff;
+  transition: border-color 0.15s ease;
+}
+
+/* Focus feedback is a plain ink border, not a glow or ring. */
+.search-input:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+/* Primary action: solid ink block with matching border, flat and heavy. */
+.search-button {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 9px 26px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background-color: var(--ink);
+  color: var(--bg-surface);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+/* Hover: soften the ink block slightly instead of brightening it. */
+.search-button:hover:not(:disabled) {
+  background-color: #3a372f;
+  border-color: #3a372f;
+}
+
+/* Loading state: fade the button and forbid the cursor. */
+.search-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Recent-cities strip: text links under a dashed rule, replacing pill chips. */
+.recent-cities {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+/* "شهرهای اخیر:" intro label in soft ink, small and quiet. */
+.recent-cities-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* Flow container that lets the recent-city links wrap onto new lines. */
+.recent-cities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+/* Recent city as a plain text link: no fill, just an underline (replaces pill chips). */
+.recent-city-btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Hover: underline turns teal — the only accent moment on the page. */
+.recent-city-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Dim recent-city links while a request is in flight. */
+.recent-city-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Status banner: flat surface, hairline border, and a thick edge rule on the start side. */
+.status-message {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--line-strong);
+  border-radius: 2px;
+  margin-bottom: 16px;
+  background-color: var(--bg-surface);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Info/loading banners carry an olive edge rule. */
+.status-message.is-info {
+  border-inline-start-color: #4d7c0f;
+}
+
+/* Cache-hit banners carry the teal accent edge. */
+.status-message.is-cache {
+  border-inline-start-color: #0f5c54;
+}
+
+/* Stale-data warnings carry a burnt-orange edge. */
+.status-message.is-warning {
+  border-inline-start-color: #b45309;
+}
+
+/* Error banners carry a brick-red edge; text stays dark ink in all states. */
+.status-message.is-error {
+  border-inline-start-color: #b91c1c;
+}
+
+/* City disambiguation panel: flat surface with a hairline border. */
+.city-selection {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 22px 10px;
+  margin-bottom: 20px;
+}
+
+/* Shared subsection heading: 1rem bold, minimal spacing. */
+.section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+/* City results stack vertically as a rule-separated list. */
+.city-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each city result: full-width borderless row with a hairline bottom rule, not a boxed card. */
+.city-option-btn {
+  width: 100%;
+  text-align: right;
+  font-family: inherit;
+  padding: 11px 4px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  transition: background-color 0.15s ease;
+}
+
+/* Drop the rule under the last row so the list ends cleanly. */
+.city-list li:last-child .city-option-btn {
+  border-bottom: none;
+}
+
+/* Hover: faint paper-tint wash instead of a colored glow. */
+.city-option-btn:hover:not(:disabled) {
+  background-color: #f0ede4;
+}
+
+/* Dim city rows while weather is loading. */
+.city-option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary city name: bold ink. */
+.city-option-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Province/country metadata: smaller soft ink. */
+.city-option-meta {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Current weather ---------- */
+
+/* Breathing room below the current-weather block. */
+.current-weather-section {
+  margin-bottom: 28px;
+}
+
+/* Base card: flat fill, hairline sides, and a 4px top rule that carries the day/night color. */
+.current-card {
+  border: 1px solid var(--line);
+  border-top-width: 4px;
+  border-radius: var(--radius);
+  padding: 24px 26px 22px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Daytime: warm paper fill with an amber top rule (replaces the candy sky gradient). */
+.current-card.is-day {
+  background-color: #fdfbf4;
+  border-top-color: #bd8f2c;
+  color: var(--ink);
+}
+
+/* Nighttime: solid dark slate fill with a lighter top rule and light ink text. */
+.current-card.is-night {
+  background-color: #232c33;
+  border-color: #232c33;
+  border-top-color: #47555e;
+  color: #e9edee;
+}
+
+/* Header row: city name/country on one side, stale badge on the other. */
+.current-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* City name: 1.5rem bold. */
+.current-location {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Country subtitle: slightly smaller and faded. */
+.current-country {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+/* Stale-data tag: quiet outlined box, not a filled amber pill. */
+.stale-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 2px;
+  background-color: transparent;
+  color: #a16207;
+  border: 1px solid #a16207;
+}
+
+/* Keep the stale tag legible against the dark night card. */
+.current-card.is-night .stale-badge {
+  color: #e5c078;
+  border-color: #e5c078;
+}
+
+/* Main row: condition icon+text on one side, the big temperature on the other. */
+.current-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Condition cluster: emoji icon beside its Persian label. */
+.current-condition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Current weather emoji: 2.7rem, no line-height wobble. */
+.current-icon {
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+/* Condition label: medium-weight 1.15rem text. */
+.current-desc {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* The temperature is the hero of the page: huge, bold, tabular digits. */
+.current-temp {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Detail row: three equal columns separated by top hairlines, not tinted boxes. */
+.current-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Each metric: a top hairline with the label and value stacked beneath. */
+.detail-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Night variant: lighter translucent hairline over the dark fill. */
+.current-card.is-night .detail-item {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Metric label: small, three-quarters opacity. */
+.detail-label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+/* Metric value: bold 1.05rem with tabular digits. */
+.detail-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Seven-day forecast: a hairline table, not card tiles ---------- */
+
+/* Small gap between the current card and the forecast section. */
+.forecast-section {
+  margin-top: 8px;
+}
+
+/* Forecast title sits on a strong bottom rule, like a newspaper column head. */
+.forecast-section .section-title {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Seven equal columns with zero gap: dividers come from borders, not gutters. */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+}
+
+/* Day cell: borderless and transparent — the grid's hairlines do the framing. */
+.forecast-card {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  min-width: 0;
+  transition: background-color 0.15s ease;
+}
+
+/* Vertical hairline on the start side of every day except the first. */
+.forecast-grid .forecast-card + .forecast-card {
+  border-inline-start: 1px solid var(--line);
+}
+
+/* Hover: a faint paper wash marks the day under the cursor. */
+.forecast-card:hover {
+  background-color: #efede4;
+}
+
+/* Day name: small bold ink. */
+.forecast-day {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Day emoji: 1.65rem, tightly led. */
+.forecast-icon {
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+/* Condition label: small soft ink. */
+.forecast-desc {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+/* Max/min stack: compact column of two tabular-number rows. */
+.forecast-temps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Daytime high: bold dark ink — weight, not red, marks importance. */
+.temp-max {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Nighttime low: regular soft ink — tone, not blue, marks the lesser value. */
+.temp-min {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* Precipitation probability: smallest, quietest line in the cell. */
+.forecast-precip {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+/* Tablet (600–840px): shrink type slightly so all 7 columns still fit in one row. */
+@media (max-width: 840px) and (min-width: 600px) {
+  /* Tighten cell padding and gaps. */
+  .forecast-card {
+    padding: 12px 4px 8px;
+    gap: 5px;
+  }
+
+  /* Smaller day names. */
+  .forecast-day {
+    font-size: 0.78rem;
+  }
+
+  /* Smaller weather emoji. */
+  .forecast-icon {
+    font-size: 1.45rem;
+  }
+
+  /* Smaller condition label. */
+  .forecast-desc {
+    font-size: 0.68rem;
+  }
+
+  /* Smaller temperature pair. */
+  .forecast-temps {
+    font-size: 0.76rem;
+  }
+
+  /* Smaller precipitation line. */
+  .forecast-precip {
+    font-size: 0.64rem;
+  }
+}
+
+/* Mobile (<600px): stack everything; the forecast becomes a hairline-divided list. */
+@media (max-width: 599.98px) {
+  /* Slim the page gutters. */
+  .app-container {
+    padding: 20px 14px 40px;
+  }
+
+  /* Stack the search input above the button. */
+  .search-form {
+    flex-direction: column;
+  }
+
+  /* Full-width search button is easier to tap. */
+  .search-button {
+    width: 100%;
+  }
+
+  /* Slightly smaller hero temperature. */
+  .current-temp {
+    font-size: 2.9rem;
+  }
+
+  /* Details become a single column. */
+  .current-details {
+    grid-template-columns: 1fr;
+  }
+
+  /* Forecast becomes one cell per row. */
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Day row: horizontal layout, right-aligned, with a bottom hairline instead of a side one. */
+  .forecast-card {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 12px 4px;
+    border-inline-start: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* No rule under the last day row. */
+  .forecast-grid .forecast-card:last-child {
+    border-bottom: none;
+  }
+
+  /* Fixed day-name column keeps the rows visually aligned. */
+  .forecast-day {
+    min-width: 68px;
+    text-align: right;
+  }
+
+  /* Temperatures right-align toward the row's end. */
+  .forecast-temps {
+    align-items: flex-end;
+  }
+}
